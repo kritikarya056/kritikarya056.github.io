@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Kritika Arya • Far Away</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Patrick+Hand&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>">
+<style>
+:root{
+  --cream:#F7F2E8; --sage:#A9BC8F; --moss:#8AA375; --leaf:#6B8559;
+  --sky:#C9DDE8; --butter:#F3D98B; --beige:#D9C3A0; --brown:#6B5642;
+  --text:#4A3B2C; --pink:#E9A3A0; --orange:#D9694A; --white:#FFFDF8;
+  --font-head:'Chewy',cursive; --font-hand:'Patrick Hand',cursive; --font-body:'Quicksand',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--text);background:var(--cream);
+background-image:linear-gradient(#6b564211 1px,transparent 1px),linear-gradient(90deg,#6b564211 1px,transparent 1px);
+background-size:28px 28px;overflow-x:hidden;line-height:1.6;font-size:17px}
+h1,h2{font-family:var(--font-head);font-weight:400}
+.hand{font-family:var(--font-hand)} .tiny-note{font-family:var(--font-hand);opacity:.7;font-size:15px}
+.center{text-align:center} section{max-width:1000px;margin:0 auto;padding:70px 20px}
+.sticker{background:var(--white);border:2.5px solid var(--brown);border-radius:22px;box-shadow:0 0 0 6px #fff,0 10px 24px #6b564222;position:relative;transition:transform .3s}
+.sticker:hover{transform:translateY(-4px)}
+.sec-title{text-align:center;font-size:2.2rem;margin-bottom:18px}
+#progress-wrap{position:fixed;top:0;left:0;right:0;height:6px;background:#6b564215;z-index:99}
+#progress-bar{height:100%;width:0;background:var(--butter)}
+#progress-plane{position:absolute;top:-14px;left:0;font-size:20px}
+#cursor{position:fixed;z-index:99;pointer-events:none;font-size:22px;display:none}
+@media(pointer:fine){#cursor{display:block}}
+.sparkle,.heart-pop{position:fixed;pointer-events:none;z-index:99;animation:pop .8s forwards}
+@keyframes pop{to{transform:translateY(-30px);opacity:0}}
+#navbar{position:fixed;top:12px;left:0;right:0;z-index:90;display:flex;justify-content:center;padding:0 12px}
+.nav-pill{background:#fffdf8ee;border:2.5px solid var(--brown);border-radius:50px;padding:8px 14px;display:flex;gap:12px;align-items:center;max-width:100%}
+.logo{font-family:var(--font-head);font-size:1.2rem;text-decoration:none;color:var(--text)}
+.nav-links{display:flex;gap:10px} .nav-links a{text-decoration:none;color:var(--text);font-weight:600;font-size:15px;padding:6px 10px;border-radius:20px}
+.game-link{background:var(--butter)!important;border:2px solid var(--brown)}
+.nav-btns button{border:2px solid var(--brown);background:var(--white);border-radius:50%;width:34px;height:34px;cursor:pointer}
+#menuBtn{display:none}
+.hero{min-height:100vh;padding:100px 20px 40px;position:relative;max-width:1100px;margin:auto}
+#sun{position:absolute;top:90px;right:5%;font-size:42px;background:var(--butter);border:3px solid var(--brown);border-radius:50%;width:78px;height:78px;cursor:pointer}
+.cloud{position:absolute;font-size:42px;animation:drift 14s ease-in-out infinite alternate}
+.c1{top:90px;left:6%}.c2{top:150px;left:40%}.c3{top:70px;right:22%}
+@keyframes drift{to{transform:translateX(40px)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center;margin-top:20px}
+.train-frame{padding:14px;animation:rock 5s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+.train-rings{display:flex;justify-content:space-around;margin-bottom:8px}
+.train-rings span{width:26px;height:26px;border:3px solid var(--brown);border-radius:50%;background:var(--cream)}
+.train-window{background:var(--sky);border:2.5px solid var(--brown);border-radius:16px;height:380px;overflow:hidden;position:relative}
+.w-cloud{position:absolute;width:90px;height:26px;background:#fff;border:2.5px solid var(--brown);border-radius:20px}
+.wc1{top:20px;left:10%}.wc2{top:55px;left:60%}
+.mountains{position:absolute;bottom:110px;left:-10%;right:-10%;height:90px;background:radial-gradient(circle at 20% 100%, #8AA375 60px, transparent 61px),radial-gradient(circle at 50% 100%, #A9BC8F 80px, transparent 81px),radial-gradient(circle at 80% 100%, #8AA375 70px, transparent 71px)}
+.hills-track{position:absolute;bottom:50px;left:0;display:flex;width:200%;animation:move 10s linear infinite}
+.hills-track i{width:180px;height:80px;background:var(--sage);border:2.5px solid var(--brown);border-radius:100px 100px 0 0;margin-right:-20px}
+@keyframes move{to{transform:translateX(-50%)}}
+.trees-track{position:absolute;bottom:105px;white-space:nowrap;font-size:28px;width:200%;animation:move 7s linear infinite}
+.hero-chars{position:absolute;bottom:38px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:8px}
+.train-flowers{position:absolute;bottom:6px;width:100%;text-align:center;font-size:20px}
+.train-seat{height:22px;background:var(--beige);border:2.5px solid var(--brown);border-radius:12px;margin-top:10px}
+#zzz{position:absolute;top:-10px;right:10px;font-family:var(--font-hand);color:var(--brown);animation:float 2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.hand-title{font-size:3.2rem;line-height:1.05}
+.hand-title .y{color:#C89B2E;text-shadow:2px 2px 0 #fff}
+.hand-title .g{color:var(--leaf);text-shadow:2px 2px 0 #fff}
+.sub{font-family:var(--font-hand);font-size:1.3rem;margin:10px 0 16px}
+.btn{display:inline-block;text-decoration:none;color:var(--text);background:var(--white);border:2.5px solid var(--brown);border-radius:30px;padding:10px 20px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--brown)}
+.btn-yellow{background:var(--butter)} .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.bus-sign{margin-top:14px;display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--brown);border-radius:20px;padding:8px 14px;cursor:pointer;font-family:var(--font-hand);font-size:1.1rem;box-shadow:0 0 0 5px #fff,0 8px 18px #6b564222}
+.sign-circle{background:var(--orange);color:#fff;border:2px solid var(--brown);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-family:var(--font-head)}
+.character{transition:transform .3s} .character:hover{animation:bounce .6s}
+svg.character{display:inline-block;vertical-align:middle}
+@keyframes bounce{30%{transform:translateY(-10px)}}
+.bubble{background:#fff;border:2.5px solid var(--brown);border-radius:18px;padding:8px 14px;font-family:var(--font-hand);max-width:360px;position:relative}
+.guide-row{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.frame-arch{border-radius:160px 160px 22px 22px!important;padding:60px 26px 26px;text-align:center}
+.id-card{display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;background:var(--cream);border:2px dashed var(--brown);border-radius:18px;padding:16px;margin-bottom:14px;text-align:left}
+.id-photo{font-size:52px;background:var(--butter);border:2.5px solid var(--brown);border-radius:50%;width:90px;height:90px;display:grid;place-items:center}
+.mini-stickers{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mini-stickers span{background:var(--sage);border:2px solid var(--brown);border-radius:20px;padding:4px 12px;font-family:var(--font-hand)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.packet{padding:16px;text-align:center} .packet h3{font-family:var(--font-hand);font-size:1.3rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.tags span{background:var(--cream);border:2px solid var(--brown);border-radius:16px;padding:3px 10px;font-size:14px;font-weight:600}
+.work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.work-card{padding:18px} .work-card h3{font-family:var(--font-hand);font-size:1.4rem} .work-card ul{margin-left:18px;margin-top:8px}
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.badge{padding:18px;text-align:center;font-size:28px} .badge b,.badge p{font-size:16px;display:block}
+.game-frame{padding:16px} #game-hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:var(--font-hand);font-size:1.15rem;background:var(--cream);border:2px solid var(--brown);border-radius:14px;padding:8px 12px;margin-bottom:12px}
+.game-layout{display:grid;grid-template-columns:1fr 220px;gap:12px}
+.canvas-wrap{position:relative;border:2.5px solid var(--brown);border-radius:16px;overflow:hidden;background:var(--sky)}
+canvas{width:100%;height:auto;display:block}
+.game-overlay{position:absolute;inset:0;background:#f7f2e8ee;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:10px}
+.game-overlay h3{font-family:var(--font-head);font-size:1.6rem}
+#sticker-book{background:var(--cream);border:2px dashed var(--brown);border-radius:14px;padding:10px}
+#stickers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.st-slot{background:#fff;border:2px solid var(--brown);border-radius:12px;padding:6px;font-size:12px;text-align:center;opacity:.45}
+.st-slot.got{opacity:1;background:var(--butter)} .st-slot b{display:block;font-size:13px}
+.game-controls{text-align:center;margin-top:12px}
+#jumpBtn{font-family:var(--font-head);font-size:1.4rem;background:var(--butter);border:3px solid var(--brown);border-radius:50px;padding:12px 40px;cursor:pointer;box-shadow:0 5px 0 var(--brown)}
+.wire-wrap{position:relative;max-width:600px;margin:0 auto} .wire{width:100%;height:60px}
+.bird-wire{position:absolute;top:-6px;left:48%}
+.letter-card{max-width:600px;margin:10px auto;padding:24px;text-align:center}
+.email{display:inline-block;margin:10px 0;font-weight:700;color:var(--text);background:var(--butter);border:2px solid var(--brown);border-radius:20px;padding:8px 16px;text-decoration:none}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.socials a{text-decoration:none;color:var(--text);background:var(--cream);border:2px solid var(--brown);border-radius:20px;padding:8px 14px;font-weight:700}
+footer{text-align:center;padding:30px 20px 60px;font-family:var(--font-hand);font-size:1.15rem}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s} .reveal.visible{opacity:1;transform:none}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:5} .petal{position:absolute;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+#fly-bird{position:fixed;top:20%;left:-60px;font-size:34px;z-index:5;transition:left 8s linear}
+.cheer{animation:bounce .5s 4!important} .scroll-hint{text-align:center;font-family:var(--font-hand);opacity:.7}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hand-title{font-size:2.5rem;text-align:center}.hero-text{text-align:center}.btn-row,.bus-sign{justify-content:center;margin-left:auto;margin-right:auto}.game-layout{grid-template-columns:1fr}.nav-links{display:none;position:absolute;top:52px;right:12px;background:#fff;border:2.5px solid var(--brown);border-radius:18px;padding:10px;flex-direction:column}.nav-links.open{display:flex}#menuBtn{display:block}section{padding:50px 16px}}
+</style>
+</head>
+<body>
+<div id="progress-wrap"><div id="progress-bar"></div><div id="progress-plane">✈️</div></div>
+<div id="cursor">🌼</div><div id="petals"></div><div id="fly-bird">🐦</div>
+<nav id="navbar"><div class="nav-pill">
+<a href="#home" class="logo">🌼 Kritika</a>
+<div class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#journey" class="game-link">Journey 🎮</a><a href="#contact">Contact</a></div>
+<div class="nav-btns"><button id="soundToggle">🔇</button><button id="menuBtn">☰</button></div>
+</div></nav>
+
+<header id="home" class="hero">
+<button id="sun">☀️</button>
+<div class="cloud c1">☁️</div><div class="cloud c2">☁️</div><div class="cloud c3">☁️</div>
+<div class="hero-grid">
+<div class="train-frame sticker">
+<div class="train-rings"><span></span><span></span><span></span><span></span></div>
+<div class="train-window">
+<div class="w-cloud wc1"></div><div class="w-cloud wc2"></div><div class="mountains"></div>
+<div class="hills-track"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="trees-track">🌳 🌲 🌳 🌲 🌳 🌲 🌳 🌲</div>
+<div class="hero-chars">
+<div id="kritikaWrap"><div id="zzz">z<br>z<br>z</div>
+<svg id="kritika" viewBox="0 0 180 220" width="150" height="180">
+<rect x="122" y="125" width="28" height="42" rx="10" fill="#F3D98B" stroke="#6B5642" stroke-width="3"/>
+<ellipse cx="32" cy="78" rx="16" ry="26" fill="#E8D0A9" stroke="#6B5642" stroke-width="3"/>
+<ellipse cx="148" cy="78" rx="16" ry="26" fill="#E8D0A9" stroke="#6B5642" stroke-width="3"/>
+<g fill="#D9694A" stroke="#6B5642" stroke-width="2"><circle cx="42" cy="52" r="7"/><circle cx="55" cy="52" r="7"/><circle cx="125" cy="52" r="7"/><circle cx="138" cy="52" r="7"/></g>
+<rect x="58" y="140" width="64" height="58" rx="22" fill="#A9BC8F" stroke="#6B5642" stroke-width="3"/>
+<ellipse cx="90" cy="100" rx="50" ry="46" fill="#FFF1DE" stroke="#6B5642" stroke-width="3"/>
+<path d="M42 90 Q45 42 90 40 Q135 42 138 90 Q120 68 90 70 Q60 68 42 90" fill="#E8D0A9" stroke="#6B5642" stroke-width="3"/>
+<ellipse cx="58" cy="114" rx="9" ry="6" fill="#E9A3A0"/><ellipse cx="122" cy="114" rx="9" ry="6" fill="#E9A3A0"/>
+<g id="e-sleep"><path d="M62 98 Q68 102 74 98" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M106 98 Q112 102 118 98" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="118" rx="4" ry="3" fill="#4A3B2C"/></g>
+<g id="e-happy" hidden><circle cx="68" cy="98" r="5" fill="#4A3B2C"/><circle cx="112" cy="98" r="5" fill="#4A3B2C"/><path d="M78 114 Q90 124 102 114" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="e-surprised" hidden><circle cx="68" cy="98" r="7" fill="#fff" stroke="#4A3B2C" stroke-width="2.5"/><circle cx="112" cy="98" r="7" fill="#fff" stroke="#4A3B2C" stroke-width="2.5"/><circle cx="68" cy="99" r="3" fill="#4A3B2C"/><circle cx="112" cy="99" r="3" fill="#4A3B2C"/><ellipse cx="90" cy="118" rx="7" ry="9" fill="#fff" stroke="#4A3B2C" stroke-width="2.5"/></g>
+<g id="e-giggle" hidden><path d="M60 98 Q68 90 76 98" stroke="#4A3B2C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M104 98 Q112 90 120 98" stroke="#4A3B2C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M78 112 Q90 122 102 112" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="e-thinking" hidden><circle cx="70" cy="98" r="5" fill="#4A3B2C"/><circle cx="112" cy="96" r="5" fill="#4A3B2C"/><path d="M78 118 Q95 116 102 110" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="e-cheer" hidden><path d="M60 96 Q68 88 76 96" stroke="#4A3B2C" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M104 96 Q112 88 120 96" stroke="#4A3B2C" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="90" cy="116" rx="10" ry="8" fill="#fff" stroke="#4A3B2C" stroke-width="2.5"/></g>
+</svg><div class="bubble mini" id="kritikaBubble">zzz...</div></div>
+<svg class="character" width="78" height="78" viewBox="0 0 100 100"><circle cx="22" cy="28" r="14" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><circle cx="78" cy="28" r="14" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><circle cx="50" cy="55" r="34" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#F7F2E8"/><circle cx="38" cy="50" r="4" fill="#4A3B2C"/><circle cx="62" cy="50" r="4" fill="#4A3B2C"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#4A3B2C"/><ellipse cx="32" cy="60" rx="5" ry="4" fill="#E9A3A0"/><ellipse cx="68" cy="60" rx="5" ry="4" fill="#E9A3A0"/></svg>
+</div><div class="train-flowers">🌼 🌸 🌼 🌿 🌼 🌸 🌼</div>
+</div><div class="train-seat"></div></div>
+<div class="hero-text">
+<h1 class="hand-title"><span class="y">Hi, I'm</span> <span class="g">Kritika!</span> ✈️</h1>
+<p class="sub">CS student • Salesforce • Aspiring DevOps Engineer</p>
+<div class="btn-row"><a href="#work" class="btn btn-yellow">See my work ↓</a><a href="#contact" class="btn">Say Hello 💌</a></div>
+<button class="bus-sign" onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})"><span class="sign-circle">BUS</span><svg class="character" width="52" height="57" viewBox="0 0 100 110"><ellipse cx="32" cy="26" rx="12" ry="22" fill="#fff" stroke="#6B5642" stroke-width="3"/><ellipse cx="68" cy="26" rx="12" ry="22" fill="#fff" stroke="#6B5642" stroke-width="3"/><ellipse cx="32" cy="30" rx="5" ry="11" fill="#E9A3A0"/><ellipse cx="68" cy="30" rx="5" ry="11" fill="#E9A3A0"/><circle cx="50" cy="72" r="30" fill="#fff" stroke="#6B5642" stroke-width="3"/><circle cx="39" cy="70" r="4" fill="#4A3B2C"/><circle cx="61" cy="70" r="4" fill="#4A3B2C"/><ellipse cx="31" cy="79" rx="6" ry="4" fill="#E9A3A0"/><ellipse cx="69" cy="79" rx="6" ry="4" fill="#E9A3A0"/><path d="M45 81 Q50 85 55 81" stroke="#6B5642" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Next stop: Play a game →</span></button>
+<p class="tiny-note">✨ psst — click the sun!</p>
+</div></div><div class="scroll-hint">scroll gently ↓</div></header>
+
+<main>
+<section id="about" class="reveal"><h2 class="sec-title">🌿 About Me</h2>
+<div class="frame-arch sticker"><div class="id-card"><div><div class="id-photo">🌼</div><p class="hand">that's me!</p></div>
+<div><p><b>Name:</b> Kritika Arya</p><p><b>Role:</b> B.Tech CSE, 3rd year</p><p><b>College:</b> Dronacharya College of Engineering, Gurugram</p><p><b>Goal:</b> building a career in DevOps & cloud ☁️</p></div></div>
+<div class="mini-stickers"><span>⚡ Fast learner</span><span>⏰ Deadline-friendly</span><span>🧭 Team leader</span></div></div></section>
+
+<section id="skills" class="reveal"><h2 class="sec-title">🌱 Skills Garden</h2>
+<div class="guide-row"><svg class="character" width="90" height="75" viewBox="0 0 120 100"><ellipse cx="22" cy="55" rx="14" ry="22" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><ellipse cx="98" cy="55" rx="14" ry="22" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><ellipse cx="60" cy="55" rx="40" ry="32" fill="#fff" stroke="#6B5642" stroke-width="3"/><circle cx="45" cy="52" r="5" fill="#4A3B2C"/><circle cx="75" cy="52" r="5" fill="#4A3B2C"/><ellipse cx="38" cy="62" rx="6" ry="4" fill="#E9A3A0"/><ellipse cx="82" cy="62" rx="6" ry="4" fill="#E9A3A0"/><ellipse cx="60" cy="62" rx="6" ry="5" fill="#4A3B2C"/></svg><div class="bubble">Woof! Pick a seed packet — these are Kritika's superpowers!</div></div>
+<div class="skills-grid">
+<div class="packet sticker"><h3>💬 Languages</h3><div class="tags"><span>Java</span><span>C++</span><span>Python</span><span>SQL</span><span>R</span></div></div>
+<div class="packet sticker"><h3>🌰 Core</h3><div class="tags"><span>DSA</span><span>OOP</span><span>DBMS</span><span>Salesforce</span><span>Metadata API</span><span>CI/CD basics</span></div></div>
+<div class="packet sticker"><h3>🌷 Web</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+<div class="packet sticker"><h3>🧰 Tools</h3><div class="tags"><span>Git</span><span>GitHub</span><span>Jenkins</span><span>OpenShift</span></div></div>
+</div></section>
+
+<section id="work" class="reveal"><h2 class="sec-title">🧸 Work & Projects</h2>
+<div class="guide-row"><svg class="character" width="70" height="70" viewBox="0 0 100 100"><circle cx="22" cy="28" r="14" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><circle cx="78" cy="28" r="14" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><circle cx="50" cy="55" r="34" fill="#D9C3A0" stroke="#6B5642" stroke-width="3"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#F7F2E8"/><circle cx="38" cy="50" r="4" fill="#4A3B2C"/><circle cx="62" cy="50" r="4" fill="#4A3B2C"/><ellipse cx="50" cy="60" rx="5" ry="4" fill="#4A3B2C"/></svg><div class="bubble">Shh... I helped debug! Click a card!</div><svg class="character" width="60" height="66" viewBox="0 0 100 110"><ellipse cx="32" cy="26" rx="12" ry="22" fill="#fff" stroke="#6B5642" stroke-width="3"/><ellipse cx="68" cy="26" rx="12" ry="22" fill="#fff" stroke="#6B5642" stroke-width="3"/><circle cx="50" cy="72" r="30" fill="#fff" stroke="#6B5642" stroke-width="3"/><circle cx="39" cy="70" r="4" fill="#4A3B2C"/><circle cx="61" cy="70" r="4" fill="#4A3B2C"/><ellipse cx="31" cy="79" rx="6" ry="4" fill="#E9A3A0"/><ellipse cx="69" cy="79" rx="6" ry="4" fill="#E9A3A0"/></svg></div>
+<div class="work-grid">
+<article class="work-card sticker"><h3>💼 Industrial Trainee</h3><p class="hand">Bharti Airtel (Xtelify Ltd.) • 6 weeks</p><ul><li>Worked on Salesforce & customer data</li><li>Learned deployment + Metadata APIs</li><li>Hands-on Git, Jenkins, OpenShift</li></ul></article>
+<article class="work-card sticker click-card"><h3>📞 TeleConnect CRM</h3><div class="tags"><span>Salesforce</span><span>SOQL</span><span>Git</span></div><p>Telecom CRM for customer records & service workflows. Built within a strict deadline.</p></article>
+<article class="work-card sticker click-card"><h3>🌐 Interactive Landing Page</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JS</span></div><p>Responsive page to apply front-end fundamentals. Published on GitHub.</p></article>
+</div></section>
+
+<section id="achievements" class="reveal"><h2 class="sec-title">🐾 Little Wins</h2>
+<div class="guide-row"><svg class="character" width="70" height="77" viewBox="0 0 90 100"><path d="M20 30 L26 8 L42 24 Z" fill="#E8D0A9" stroke="#6B5642" stroke-width="3"/><path d="M70 30 L64 8 L48 24 Z" fill="#E8D0A9" stroke="#6B5642" stroke-width="3"/><ellipse cx="45" cy="60" rx="28" ry="30" fill="#FFF6E8" stroke="#6B5642" stroke-width="3"/><circle cx="35" cy="56" r="4" fill="#4A3B2C"/><circle cx="55" cy="56" r="4" fill="#4A3B2C"/><ellipse cx="29" cy="63" rx="5" ry="3.5" fill="#E9A3A0"/><ellipse cx="61" cy="63" rx="5" ry="3.5" fill="#E9A3A0"/></svg><div class="bubble">Meow! Shiny badges this way...</div></div>
+<div class="badge-grid">
+<div class="badge sticker">🏆<b>SIH 2026</b><p>Cleared college round as Team Leader. Owned deployment + ML.</p></div>
+<div class="badge sticker">💻<b>150+ Problems</b><p>100+ LeetCode & 50+ Codeforces!</p></div>
+<div class="badge sticker">📜<b>Certified</b><p>Java Fundamentals (Scaler) + Presentation Skills</p></div>
+</div></section>
+
+<section id="journey" class="reveal"><h2 class="sec-title">🎮 The Journey</h2><p class="center">Hop through 3 scenes, collect 6 golden stickers!</p><br>
+<div class="game-frame sticker">
+<div id="game-hud"><span id="hearts">❤️❤️❤️</span><span id="score">⭐ 0</span><span id="sceneLabel">🚂 Scene 1</span><span id="high">🏅 0</span></div>
+<div class="game-layout"><div class="canvas-wrap"><canvas id="gameCanvas" width="900" height="420"></canvas>
+<div id="game-start" class="game-overlay"><h3>🌼 Ready for a walk?</h3><p>Space / ↑ / tap to jump • Avoid 🪲 • Grab 🌟<br>🐶=super jump 🐦=glide 🐰=shield</p><div class="btn-row"><button id="startBtn" class="btn btn-yellow">Start ▶</button><button id="skipBtn" class="btn">Skip →</button></div></div>
+<div id="game-win" class="game-overlay" hidden><h3>🎉 You completed your sticker book!</h3><p id="winScore"></p><div class="btn-row"><button class="btn btn-yellow" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Say hello 💌</button><button id="againBtn" class="btn">Again</button></div></div>
+<div id="game-over" class="game-overlay" hidden><h3>🥺 Out of hearts</h3><p id="overScore"></p><div class="btn-row"><button id="retryBtn" class="btn btn-yellow">Try again 🌱</button></div></div>
+</div><aside id="sticker-book"><h4 class="hand">📖 Sticker Book <span id="bookCount">0/6</span></h4><div id="stickers"></div></aside></div>
+<div class="game-controls"><br><button id="jumpBtn">HOP! ⬆️</button><p class="tiny-note">Space / ↑ / tap • works on mobile!</p></div>
+</div></section>
+
+<section id="contact" class="reveal"><h2 class="sec-title">💌 Send Me a Letter</h2>
+<div class="wire-wrap"><svg viewBox="0 0 600 60" class="wire"><path d="M0 20 Q300 50 600 20" stroke="#6B5642" stroke-width="3" fill="none"/></svg><svg class="character bird-wire" width="60" height="54" viewBox="0 0 100 90"><ellipse cx="50" cy="50" rx="26" ry="22" fill="#8ABED6" stroke="#6B5642" stroke-width="3"/><circle cx="58" cy="42" r="4" fill="#4A3B2C"/><path d="M72 48 L84 52 L72 56 Z" fill="#F3D98B" stroke="#6B5642" stroke-width="2"/><rect x="30" y="66" width="28" height="18" rx="3" fill="#fff" stroke="#6B5642" stroke-width="2.5"/></svg></div>
+<div class="guide-row"><div class="bubble">Chirp! I carry letters!</div></div>
+<div class="letter-card sticker"><p class="hand" style="font-size:1.5rem">To: Kritika Arya ✈️</p><a class="email" href="mailto:kritikarya056@gmail.com">📧 kritikarya056@gmail.com</a>
+<div class="socials"><a href="https://www.linkedin.com/in/kritika-arya-385a88326" target="_blank">💼 LinkedIn</a><a href="https://github.com/kritikarya056" target="_blank">🐙 GitHub</a><a href="https://leetcode.com/u/kritikarya056/" target="_blank">🧩 LeetCode</a><a href="https://codeforces.com/profile/kritikanov510" target="_blank">⚔️ Codeforces</a></div></div></section>
+</main>
+<footer>Made with 💛 and a lot of debugging ✈️<br><small>© 2026 Kritika Arya</small></footer>
+
+<script>
+//--- expressions + interactions ---
+const $=s=>document.querySelector(s);
+function setExpr(n){['sleep','happy','surprised','thinking','giggle','cheer'].forEach(e=>{const el=document.getElementById('e-'+e);if(el)el.hidden=(e!==n)});$('#zzz').style.display=(n==='sleep')?'block':'none';const m={sleep:'zzz... on the train 💤',happy:"Hi! I'm Kritika! 👋",surprised:'Eep! Hi hi! 💕',thinking:'Hmm... 🤔',giggle:'Hehe! 🌸',cheer:'Yay!! 🎉'};$('#kritikaBubble').textContent=m[n]||''}
+setExpr('sleep');setTimeout(()=>setExpr('happy'),1200);
+let idleT;function resetIdle(){clearTimeout(idleT);idleT=setTimeout(()=>setExpr('sleep'),15000)}
+['mousemove','keydown','touchstart','click'].forEach(e=>addEventListener(e,resetIdle,{passive:true}));resetIdle();
+function love(x,y,n=3){for(let i=0;i<n;i++){const h=document.createElement('div');h.className='heart-pop';h.textContent=['💕','💛','🌸'][i%3];h.style.left=(x+Math.random()*40-20)+'px';h.style.top=(y-10)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1000)}}
+const kw=$('#kritikaWrap');
+kw.addEventListener('click',e=>{setExpr('surprised');love(e.clientX,e.clientY,4);setTimeout(()=>setExpr('happy'),1300)});
+document.querySelectorAll('.character').forEach(c=>c.addEventListener('mouseenter',e=>love(e.clientX,e.clientY,1)));
+document.querySelectorAll('.click-card,.work-card,.badge,.packet').forEach(c=>c.addEventListener('click',e=>{setExpr('giggle');love(e.clientX,e.clientY,3);setTimeout(()=>setExpr('happy'),1400)}));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const bar=$('#progress-bar'),plane=$('#progress-plane');
+addEventListener('scroll',()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';plane.style.left=(p*100)+'%';const r=Math.round(201+(249-201)*p),g=Math.round(221+(230-221)*p),b=Math.round(232+(184-232)*p);document.documentElement.style.setProperty('--sky',`rgb(${r},${g},${b})`)},{passive:true});
+$('#menuBtn').onclick=()=>$('#navLinks').classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>$('#navLinks').classList.remove('open'));
+const cur=$('#cursor');addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'},{passive:true});
+addEventListener('click',e=>{const s=document.createElement('div');s.className='sparkle';s.textContent='✨';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),800)});
+let soundOn=false;$('#soundToggle').onclick=e=>{soundOn=!soundOn;e.target.textContent=soundOn?'🔊':'🔇'};
+function burstPetals(n=12){const layer=$('#petals');for(let i=0;i<n;i++){const p=document.createElement('div');p.className='petal';p.textContent=['🌸','🌼','💛','✨'][Math.floor(Math.random()*4)];p.style.left=Math.random()*100+'vw';p.style.top='-30px';p.style.animationDuration=(2+Math.random()*3)+'s';layer.appendChild(p);setTimeout(()=>p.remove(),5000)}}
+$('#sun').onclick=()=>{document.querySelectorAll('.character').forEach(c=>{c.classList.add('cheer');setTimeout(()=>c.classList.remove('cheer'),2000)});setExpr('cheer');burstPetals(30);setTimeout(()=>setExpr('happy'),2200)};
+setInterval(()=>{if(!document.hidden&&Math.random()<.5)burstPetals(1)},4000);
+window.celebrateWin=()=>{setExpr('cheer');burstPetals(50);setTimeout(()=>setExpr('happy'),4000)};
+
+//--- GAME ---
+const cv=document.getElementById('gameCanvas'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,GROUND=H-70;
+let running=false,raf=null,t=0,speed=3.2,offset=0,score=0,hearts=3,scene=0,high=+(localStorage.getItem('farAwayHigh')||0);
+let obstacles=[],collect=[],powers=[];
+let p={x:110,y:GROUND,vy:0,jumping:false,glideUntil:0,superUntil:0,shieldUntil:0,cheerUntil:0,face:'happy'};
+const SKILLS=[{n:'Java',f:'chai + Java ☕'},{n:'C++',f:'100+ LeetCode!'},{n:'Python',f:'quick ideas 🐍'},{n:'Salesforce',f:'TeleConnect CRM!'},{n:'Git',f:'saves my day 🌿'},{n:'Jenkins',f:'DevOps girl 🔧'}];
+let got=new Array(6).fill(false),skillIdx=0;
+const heartsEl=$('#hearts'),scoreEl=$('#score'),sceneEl=$('#sceneLabel'),highEl=$('#high');
+highEl.textContent='🏅 '+high;
+function renderBook(){const box=$('#stickers');box.innerHTML='';SKILLS.forEach((s,i)=>{const d=document.createElement('div');d.className='st-slot'+(got[i]?' got':'');d.innerHTML=`<b>${got[i]?'🌟':'🔒'} ${s.n}</b><span>${got[i]?s.f:'???'}</span>`;box.appendChild(d)});$('#bookCount').textContent=got.filter(Boolean).length+'/6'}
+renderBook();
+function reset(){score=0;hearts=3;scene=0;speed=3.2;obstacles=[];collect=[];powers=[];got=new Array(6).fill(false);skillIdx=0;p.y=GROUND;p.vy=0;renderBook();updateHUD('🚂 Scene 1')}
+function updateHUD(s){heartsEl.textContent='❤️'.repeat(hearts)+'🤍'.repeat(Math.max(0,3-hearts));scoreEl.textContent='⭐ '+score;if(s)sceneEl.textContent=s;if(score>high){high=score;localStorage.setItem('farAwayHigh',high);highEl.textContent='🏅 '+high}}
+function jump(){if(!running)return;if(!p.jumping){p.jumping=true;p.vy=(Date.now()<p.superUntil)?-14:-10.5}}
+addEventListener('keydown',e=>{if(['Space','ArrowUp'].includes(e.code)){e.preventDefault();jump()}});
+cv.addEventListener('pointerdown',jump);$('#jumpBtn').addEventListener('click',jump);
+function spawn(){if(t%70===0){const r=Math.random();obstacles.push({x:W+20,type:r<.4?'puddle':r<.7?'log':'bug'})}if(t%55===0)collect.push({x:W+20,y:GROUND-60-Math.random()*120,type:Math.random()<.5?'flower':'star'});if(t%420===0&&skillIdx<6){collect.push({x:W+20,y:GROUND-90,type:'skill',idx:skillIdx++})}if(t%600===0)powers.push({x:W+20,y:GROUND-110,type:['puppy','bird','bunny'][Math.floor(Math.random()*3)]})}
+function loop(){if(!running)return;t++;offset+=speed;spawn();p.vy+=(Date.now()<p.glideUntil&&p.vy>0)?.28:.6;p.y+=p.vy;if(p.y>=GROUND){p.y=GROUND;p.vy=0;p.jumping=false}
+const ns=score>600?2:score>250?1:0;if(ns!==scene){scene=ns;speed=3.2+scene*1.1;sceneEl.textContent=['🚂 Scene 1','🚏 Scene 2: Town','🌄 Scene 3: Golden'][scene]}
+obstacles.forEach(o=>o.x-=speed);collect.forEach(c=>c.x-=speed);powers.forEach(c=>c.x-=speed);
+obstacles=obstacles.filter(o=>o.x>-40);collect=collect.filter(c=>c.x>-40);powers=powers.filter(c=>c.x>-40);
+const nearBug=obstacles.some(o=>o.type==='bug'&&o.x-p.x>0&&o.x-p.x<130);p.face=Date.now()<p.cheerUntil?'cheer':nearBug?'scared':'happy';
+obstacles.forEach(o=>{if(Math.abs(o.x-p.x)<28&&p.y>GROUND-30){if(Date.now()<p.shieldUntil){o.x=-99}else{hearts--;o.x=-99;updateHUD();if(hearts<=0)gameOver()}}});
+collect.forEach(c=>{if(Math.abs(c.x-p.x)<26&&Math.abs(c.y-p.y)<50){c.x=-99;p.cheerUntil=Date.now()+900;if(c.type==='skill'){got[c.idx]=true;score+=50;renderBook();checkWin()}else score+=10;updateHUD()}});
+powers.forEach(c=>{if(Math.abs(c.x-p.x)<26&&Math.abs(c.y-p.y)<60){c.x=-99;score+=15;const n=Date.now();if(c.type==='puppy')p.superUntil=n+8000;if(c.type==='bird')p.glideUntil=n+8000;if(c.type==='bunny')p.shieldUntil=n+8000;updateHUD()}});
+if(t%12===0){score++;updateHUD()}draw();raf=requestAnimationFrame(loop)}
+function draw(){const bgs=[['#C9DDE8','#EEF5EA'],['#CBDDBE','#F7F2E8'],['#F9D99A','#F9B97E']];const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,bgs[scene][0]);g.addColorStop(1,bgs[scene][1]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ctx.font='34px serif';ctx.fillText(scene===2?'🌇':'☀️',W-70,50);ctx.font='30px serif';for(let i=0;i<3;i++){const cx=((offset*.3+i*320)%(W+120))-60;ctx.fillText('☁️',W-cx,60+i*30)}
+ctx.fillStyle=scene===2?'#8AA375':'#A9BC8F';for(let i=0;i<6;i++){const hx=((i*220-offset)%(W+220))-110;ctx.beginPath();ctx.ellipse(hx,GROUND+40,140,70,0,0,7);ctx.fill()}
+if(scene===1){ctx.font='40px serif';ctx.fillText('🏠 🏢 🏠',(W-offset%600),GROUND-30)}
+if(scene===0){ctx.fillStyle='#6B5642';ctx.fillRect(0,GROUND+38,W,6)}
+ctx.fillStyle='#D9E4C7';ctx.fillRect(0,GROUND+40,W,H-GROUND);
+ctx.font='16px serif';ctx.fillStyle='#4A3B2C';for(let i=0;i<20;i++){const fx=((i*70-offset*1.5)%(W+70));ctx.fillText('🌼',W-fx,GROUND+58)}
+ctx.font='30px serif';obstacles.forEach(o=>{if(o.type==='puddle'){ctx.fillStyle='#8ABED6';ctx.beginPath();ctx.ellipse(o.x,GROUND+28,26,10,0,0,7);ctx.fill()}if(o.type==='log'){ctx.fillStyle='#C9A87A';ctx.fillRect(o.x-22,GROUND+6,44,22)}if(o.type==='bug'){ctx.fillText('🪲',o.x-15,GROUND+22)}});
+collect.forEach(c=>{if(c.type==='flower')ctx.fillText('🌸',c.x-12,c.y);if(c.type==='star')ctx.fillText('⭐',c.x-12,c.y);if(c.type==='skill'){ctx.fillStyle='#F3D98B';ctx.strokeStyle='#6B5642';ctx.lineWidth=3;ctx.beginPath();ctx.arc(c.x,c.y,22,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#4A3B2C';ctx.font='bold 11px Quicksand';ctx.textAlign='center';ctx.fillText(SKILLS[c.idx].n,c.x,c.y+4);ctx.textAlign='left';ctx.font='30px serif'}});
+powers.forEach(c=>ctx.fillText(c.type==='puppy'?'🐶':c.type==='bird'?'🐦':'🐰',c.x-14,c.y));
+const x=p.x,y=p.y;if(Date.now()<p.shieldUntil){ctx.strokeStyle='#8ABED6';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y-26,34,0,7);ctx.stroke()}
+ctx.fillStyle='#E8D0A9';ctx.strokeStyle='#6B5642';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x-22,y-40,9,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(x+22,y-40,9,0,7);ctx.fill();ctx.stroke();
+ctx.fillStyle='#D9694A';ctx.fillRect(x-27,y-52,10,8);ctx.fillRect(x+17,y-52,10,8);
+ctx.fillStyle='#A9BC8F';ctx.fillRect(x-14,y-28,28,30);ctx.strokeRect(x-14,y-28,28,30);
+ctx.fillStyle='#FFF1DE';ctx.beginPath();ctx.arc(x,y-42,20,0,7);ctx.fill();ctx.stroke();
+ctx.fillStyle='#4A3B2C';if(p.face==='happy'){ctx.beginPath();ctx.arc(x-7,y-42,2.6,0,7);ctx.arc(x+7,y-42,2.6,0,7);ctx.fill()}if(p.face==='scared'){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-7,y-43,5,0,7);ctx.arc(x+7,y-43,5,0,7);ctx.fill();ctx.fillStyle='#4A3B2C';ctx.beginPath();ctx.arc(x-7,y-43,2,0,7);ctx.arc(x+7,y-43,2,0,7);ctx.fill()}if(p.face==='cheer'){ctx.fillStyle='#E9A3A0';ctx.beginPath();ctx.arc(x,y-33,5,0,7);ctx.fill()}
+ctx.fillStyle='#E9A3A0';ctx.beginPath();ctx.arc(x-13,y-36,3.5,0,7);ctx.arc(x+13,y-36,3.5,0,7);ctx.fill()}
+function checkWin(){if(got.every(Boolean)){running=false;cancelAnimationFrame(raf);$('#winScore').textContent=`Score ${score} • High ${high} 🌟`;$('#game-win').hidden=false;celebrateWin()}}
+function gameOver(){running=false;cancelAnimationFrame(raf);$('#overScore').textContent=`Score ${score} • High ${high}`;$('#game-over').hidden=false}
+function startGame(){reset();$('#game-start').hidden=true;$('#game-win').hidden=true;$('#game-over').hidden=true;running=true;t=0;loop()}
+$('#startBtn').onclick=startGame;$('#retryBtn').onclick=startGame;$('#againBtn').onclick=startGame;
+$('#skipBtn').onclick=()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+draw();
+</script>
+</body>
+</html>
